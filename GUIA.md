@@ -28,4 +28,4 @@ Uma suite é um conjunto de testes relacionados. «Falhas: 0» diz respeito aos 
 
 ## Cuidados
 
-A suite usa fixtures sintéticas, mas alguns observadores fazem leituras locais. Não publiques relatórios operacionais. O instalador público ainda está em evolução.
+A suite usa fixtures sintéticas, mas alguns observadores fazem leituras locais. Não publiques relatórios operacionais. Para experimentar o pipeline, usa a [instalação local](README.md#instalação-local).
