@@ -11,7 +11,7 @@ O CORE recolhe dados de um sistema Linux, como utilização de CPU, espaço em d
 - **Entender o código.** Segue o percurso desde a recolha até ao relatório final. [Fluxo operacional](#fluxo-operacional)
 - **Reportar um problema de segurança.** Consulta o canal e a informação a incluir. [Política de segurança](SECURITY.md)
 
-O código e os testes já estão publicados. O empacotamento e o instalador público continuam em preparação.
+O código e os testes já estão publicados. Para experimentar o pipeline numa instalação isolada, vê [Instalação local](#instalação-local).
 
 ## Princípios
 
@@ -158,11 +158,23 @@ O mesmo comando corre no [GitHub Actions](https://github.com/mppt24/mppt24-core/
 
 A integração operacional deve ser validada num ambiente isolado antes de ser utilizada num servidor de produção.
 
-## Instalação
+## Instalação local
 
-A instalação automatizada e o empacotamento ainda estão em preparação.
+Em Ubuntu Server 24.04 LTS, satisfaz os [requisitos](#requisitos) e usa uma cópia
+Git limpa. A instalação fixa o commit atual, corre a regressão e cria um
+diretório privado para o estado. Faz a instalação com a tua conta, sem sudo.
 
-Até existir um instalador público validado, este repositório deve ser tratado como código-fonte técnico e não como um comando de instalação direta em produção.
+```bash
+bash scripts/install-local.sh "$HOME/mppt24-core-local"
+bash "$HOME/mppt24-core-local/source/scripts/run-local.sh"
+```
+
+O destino tem de ser novo e a respetiva pasta pai tem de existir. Podes
+repetir a execução no mesmo destino. Procura `PIPELINE_RESULT=SUCCESS`.
+Os relatórios ficam no destino local, onde devem permanecer privados.
+
+Este modo corre o pipeline a pedido. A integração automática com systemd
+e o empacotamento para produção continuam em preparação.
 
 ## Privacidade
 
