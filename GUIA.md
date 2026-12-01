@@ -1,5 +1,7 @@
 # Guia de MPPT24 CORE
 
+[Arquivo visual com legendas](docs/arquivo-visual.md)
+
 **Estado:** Base pública validada.
 
 Pipeline Linux de observação, validação e decisão.
